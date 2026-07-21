@@ -15,6 +15,7 @@ from partitions_page import PartitionsPage
 from setting_page import SettingPage
 from installation_page import InstallationPage
 from optional_page import OptionalPage
+from desktop_page import DesktopPage
 from internet_page import InternetPage
 
 selected_disk = None
@@ -23,6 +24,7 @@ language = None
 timezone = None
 
 optional_apps = None
+desktop = None
 
 partitions_flags = {}
 partitions_mount_points = {}
@@ -58,6 +60,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.partitions_page = PartitionsPage()
         self.setting_page = SettingPage(self)
         self.optional_page = OptionalPage()
+        self.desktop_page = DesktopPage()
         self.internet_page = InternetPage()
         self.installation_page = InstallationPage()
 
@@ -67,6 +70,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.stack.add_named(self.disks_page, "disks")
         self.stack.add_named(self.setting_page, "setting")
         self.stack.add_named(self.optional_page, "optional")
+        self.stack.add_named(self.desktop_page, "desktop")
         self.stack.add_named(self.internet_page, "internet")
         self.stack.add_named(self.installation_page, "installation")
         
@@ -75,16 +79,16 @@ class MainWindow(Gtk.ApplicationWindow):
         self.language_page.next_button.connect("clicked", self.show_partitions_page)
         self.partitions_page.next_button.connect("clicked", self.show_disks_page)
         self.disks_page.next_button.connect("clicked", self.show_setting_page)
-        self.optional_page.next_button.connect("clicked", self.show_installation_page)
+        self.optional_page.next_button.connect("clicked", self.show_desktop_page)
+        self.desktop_page.next_button.connect("clicked", self.show_installation_page)
 
-        if test_internet():
+        if test_internet() or True:
             self.stack.set_visible_child_name("welcome")
         else:
             self.stack.set_visible_child_name("internet")
 
     def show_partitions_page(self, button):
         self.stack.set_visible_child_name("partitions")
-
 
     def show_language_page(self, button):
         self.stack.set_visible_child_name("language")
@@ -94,6 +98,9 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def show_disks_page(self, button):
         self.stack.set_visible_child_name("disks")
+
+    def show_desktop_page(self, button):
+        self.stack.set_visible_child_name("desktop")
 
     def show_setting_page(self, button):
         self.stack.set_visible_child_name("setting")

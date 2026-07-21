@@ -139,6 +139,11 @@ class InstallationPage(Gtk.Box):
         self.arch_chroot(["sudo", "chown", "-R", settings_username + ":" + settings_username, "/home/" + settings_username])
         self.arch_chroot(["sudo", "chmod", "700", "/home/" + settings_username])
 
+        if installer.desktop == "xfce":
+            self.arch_chroot(["sudo", "pacman", "-Rns", "plasma-desktop", "plasma-nm", "plasma-pa", "sddm", "sddm-kcm" "kscreen", "kde-gtk-config", "discover", "kate", "ark", "okular", "gwenview", "spectacle"])
+        elif installer.desktop == "plasma":
+             self.arch_chroot(["sudo", "pacman", "-Rns", "xfce", "xfce-goodies", "plank"])
+
         self.arch_chroot(["sh", "-c", f"echo 'en_US.UTF-8 UTF-8' > /etc/locale.gen"])
         self.arch_chroot(["sh", "-c", f"echo '{installer.language}' >> /etc/locale.gen"])
         self.arch_chroot(["locale-gen"])
