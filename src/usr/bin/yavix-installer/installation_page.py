@@ -140,7 +140,7 @@ class InstallationPage(Gtk.Box):
         self.arch_chroot(["sudo", "chmod", "700", "/home/" + settings_username])
 
         if installer.desktop == "xfce":
-            self.arch_chroot(["sudo", "pacman", "-Rns", "plasma-desktop", "plasma-nm", "plasma-pa", "sddm", "sddm-kcm" "kscreen", "kde-gtk-config", "discover", "kate", "ark", "okular", "gwenview", "spectacle"])
+            self.arch_chroot(["sudo", "pacman", "-Rns", "plasma-desktop", "plasma-nm", "plasma-pa", "sddm", "sddm-kcm" "kscreen", "kde-gtk-config", "discover", "kate", "ark", "okular", "gwenview", "spectacle", "dolphin"])
         elif installer.desktop == "plasma":
              self.arch_chroot(["sudo", "pacman", "-Rns", "xfce", "xfce-goodies", "plank"])
 
