@@ -37,12 +37,12 @@ class DesktopPage(Gtk.Box):
         self.plasma_button.connect("clicked", self.on_button_clicked)
 
         self.plasma_image = Gtk.Button()
-        self.picture_plasma = Gtk.Picture.new_for_filename("images/yavix_plasma.png")
+        self.picture_plasma = Gtk.Picture.new_for_filename("/usr/share/yavix-installer/images/yavix_plasma.png")
         self.picture_plasma.set_size_request(64, 64) 
         self.plasma_image.set_child(self.picture_plasma)
 
         self.xfce_image = Gtk.Button()
-        self.picture_xfce = Gtk.Picture.new_for_filename("images/yavix_xfce.png")
+        self.picture_xfce = Gtk.Picture.new_for_filename("/usr/share/yavix-installer/images/yavix_xfce.png")
         self.picture_xfce.set_size_request(64, 64) 
         self.xfce_image.set_child(self.picture_xfce)
 

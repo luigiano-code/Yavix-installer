@@ -3,7 +3,7 @@ Name=Yavix Installer
 
 Exec=python /usr/bin/yavix-installer/installer.py
 
-Icon=/usr/bin/yavix-installer/images/installer-logo.svg
+Icon=/usr/share/yavix-installer/images/installer-logo.svg
 
 Terminal=false
 Type=Application
