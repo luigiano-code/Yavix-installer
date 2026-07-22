@@ -21,7 +21,7 @@ class InternetPage(Gtk.Box):
 		self.append(self.internet_label)
 
 		BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-		svg_path = os.path.join(BASE_DIR, "images", "no_connection.svg")
+		svg_path = os.path.join(BASE_DIR, "/usr/share/yavix-installer/images", "no_connection.svg")
 
 		self.vbox1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20)
 		

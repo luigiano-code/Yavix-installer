@@ -82,7 +82,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.optional_page.next_button.connect("clicked", self.show_desktop_page)
         self.desktop_page.next_button.connect("clicked", self.show_installation_page)
 
-        if test_internet() or True:
+        if test_internet():
             self.stack.set_visible_child_name("welcome")
         else:
             self.stack.set_visible_child_name("internet")
