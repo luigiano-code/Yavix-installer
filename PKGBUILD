@@ -1,6 +1,6 @@
 pkgname=yavix-installer
-pkgver=2.1
-pkgrel=4
+pkgver=2.2
+pkgrel=5
 pkgdesc="Yavix Installer"
 arch=('x86_64')
 license=('GPL-3.0')
