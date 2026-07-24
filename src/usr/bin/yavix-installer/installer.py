@@ -24,6 +24,10 @@ selected_disk = None
 language = None
 timezone = None
 
+easymode = True
+rootpart = None
+bootpart = None
+
 optional_apps = None
 desktop = None
 
@@ -81,8 +85,12 @@ class MainWindow(Gtk.ApplicationWindow):
 		self.welcome_page.start_button.connect("clicked", self.show_language_page)
 		self.language_page.next_button.connect("clicked", self.show_partitions_page)
 		self.partitions_page.next_button.connect("clicked", self.show_simple_disks_page)
+		self.partitions_page.back_button.connect("clicked", self.show_language_page)
 		self.disks_page.next_button.connect("clicked", self.show_setting_page)
+		self.disks_page.back_button.connect("clicked", self.show_partitions_page)
 		self.simple_disks_page.advanced_button.connect("clicked", self.show_disks_page)
+		self.simple_disks_page.next_button.connect("clicked", self.show_setting_page)
+		self.setting_page.back_button.connect("clicked", self.show_simple_disks_page)
 		self.optional_page.next_button.connect("clicked", self.show_desktop_page)
 		self.desktop_page.next_button.connect("clicked", self.show_installation_page)
 

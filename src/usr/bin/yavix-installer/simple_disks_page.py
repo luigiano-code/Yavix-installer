@@ -56,7 +56,6 @@ class SimpleDisksPage(Gtk.Box):
 		self.on_disk_changed(self.disk_combo)
 
 		self.advanced_button = Gtk.Button(label="Advanced")
-		self.advanced_button.connect("clicked", self.on_next_clicked)
 		self.advanced_button.set_size_request(200, 60)
 		self.buttonbox.append(self.advanced_button)
 
@@ -149,4 +148,14 @@ class SimpleDisksPage(Gtk.Box):
 
 
 	def on_next_clicked(self, button):
-		print("works")
+		import installer
+		
+		installer.easymode = True
+		installer.rootpart = self.yavix_parition_combo.get_active_text()
+		installer.bootpart = self.bootloader_parition_combo.get_active_text()
+
+		print(installer.easymode)
+		print(installer.rootpart)	
+		print(installer.bootpart)
+	
+

@@ -11,35 +11,51 @@ class LanguagePage(Gtk.Box):
 		self.set_margin_bottom(50)
 		self.set_margin_start(50)
 		self.set_margin_end(50)
+		self.set_halign(Gtk.Align.CENTER)
+		self.set_valign(Gtk.Align.CENTER)
 
-		title = Gtk.Label(label="Select language and localization")
-		title.add_css_class("title-1")
-		title.set_halign(Gtk.Align.CENTER)
-		self.append(title)
+		self.title = Gtk.Label(label="Select language and localization")
+		self.title.add_css_class("title-1")
+		self.title.set_halign(Gtk.Align.CENTER)
+		self.title.set_margin_bottom(50)
+		self.append(self.title)
+
+		self.upper_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+		self.upper_box.set_halign(Gtk.Align.CENTER)
+		self.upper_box.set_valign(Gtk.Align.CENTER)
 
 		self.lang_combo = Gtk.ComboBoxText()
 		self.lang_combo.set_active(0)
 		self.lang_combo.connect("changed", self.on_lang_changed)
-		self.append(self.lang_combo)
+		self.upper_box.append(self.lang_combo)
 		
 		self.sub_lang_combo = Gtk.ComboBoxText()
 		self.sub_lang_combo.set_active(0)
-		self.append(self.sub_lang_combo)
+		self.upper_box.append(self.sub_lang_combo)
+
+		self.lower_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+		self.lower_box.set_halign(Gtk.Align.CENTER)
+		self.lower_box.set_valign(Gtk.Align.CENTER)
 
 		self.tz_combo = Gtk.ComboBoxText()
 		self.tz_combo.set_active(0)
 		self.tz_combo.connect("changed", self.on_timezone_changed)
-		self.append(self.tz_combo)
+		self.lower_box.append(self.tz_combo)
 		
 		self.sub_tz_combo = Gtk.ComboBoxText()
 		self.sub_tz_combo.set_active(0)
-		self.append(self.sub_tz_combo)
+		self.lower_box.append(self.sub_tz_combo)
 
+		self.append(self.upper_box)
+		self.append(self.lower_box)
 
 		self.next_button = Gtk.Button(label="Next")
 		self.next_button.add_css_class("suggested-action")
 		self.next_button.connect("clicked", self.on_next_clicked)
-		self.next_button.set_size_request(200, 50)
+		self.next_button.set_size_request(200, 60)
+		self.next_button.set_halign(Gtk.Align.CENTER)
+		self.next_button.set_valign(Gtk.Align.CENTER)
+		self.next_button.set_margin_top(50)
 		self.append(self.next_button)
 
 		self.get_languages()
@@ -100,7 +116,7 @@ class LanguagePage(Gtk.Box):
 				readable_langs.remove(lang)
 
 		final_langs.append("-------------------------------------------------")
-		final_langs.append("                 OTHER LANGUAGES                 ")
+		final_langs.append("				 OTHER LANGUAGES				 ")
 		final_langs.append("-------------------------------------------------")
 		final_langs.extend(sorted(readable_langs))
 
@@ -111,7 +127,7 @@ class LanguagePage(Gtk.Box):
 	def on_lang_changed(self, lang_combo):
 		getlang = lang_combo.get_active_text()
 		
-		if getlang == "-------------------------------------------------" or getlang == "                 OTHER LANGUAGES                 ":
+		if getlang == "-------------------------------------------------" or getlang == "				  OTHER LANGUAGES				  ":
 			self.sub_lang_combo.remove_all()
 			return
 
@@ -139,5 +155,3 @@ class LanguagePage(Gtk.Box):
 		import installer
 		installer.language = self.sub_lang_combo.get_active_text()
 		installer.timezone = self.tz_combo.get_active_text() + "/" + self.sub_tz_combo.get_active_text()
-		print(installer.language)
-		print(installer.timezone)

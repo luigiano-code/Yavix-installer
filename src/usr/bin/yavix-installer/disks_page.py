@@ -20,6 +20,7 @@ class DisksPage(Gtk.Box):
 		self.scrolled = Gtk.ScrolledWindow()
 		self.scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
 		self.scrolled.set_min_content_height(200)
+		self.scrolled.set_vexpand(True)
 
 		self.partitions_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
 		self.scrolled.set_child(self.partitions_box)
@@ -44,10 +45,21 @@ class DisksPage(Gtk.Box):
 		self.disk_combo.connect("changed", self.on_disk_changed)
 		self.on_disk_changed(self.disk_combo)
 
+		self.buttonbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+		self.buttonbox.set_hexpand(True)
+		self.buttonbox.set_halign(Gtk.Align.CENTER)
+
+		self.back_button = Gtk.Button(label="Back")
+		self.back_button.set_size_request(200, 60)
+		self.buttonbox.append(self.back_button)
+
 		self.next_button = Gtk.Button(label="Next")
 		self.next_button.connect("clicked", self.on_next_clicked)
+		self.next_button.set_size_request(200, 60)
 		self.next_button.add_css_class("suggested-action")
-		self.append(self.next_button)
+		self.buttonbox.append(self.next_button)
+
+		self.append(self.buttonbox)
 
 	def on_refresh_clicked(self, button):
 		disk = self.disk_combo.get_active_text()
