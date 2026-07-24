@@ -12,8 +12,13 @@ class SimpleDisksPage(Gtk.Box):
 		self.set_margin_bottom(20)
 		self.set_margin_start(20)
 		self.set_margin_end(20)
+		self.set_hexpand(True)
+		self.set_halign(Gtk.Align.CENTER)
 
 		self.vbox1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+		self.buttonbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+		self.buttonbox.set_hexpand(True)
+		self.buttonbox.set_halign(Gtk.Align.CENTER)
 
 		self.partition_widgets = {}
 
@@ -24,9 +29,11 @@ class SimpleDisksPage(Gtk.Box):
 		self.partitions_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
 		self.scrolled.set_child(self.partitions_box)
 
-		label = Gtk.Label(label="Setting partitions:")
-		label.set_halign(Gtk.Align.START)
-		self.append(label)
+		self.label = Gtk.Label(label="Setting partitions")
+		self.label.set_halign(Gtk.Align.CENTER)
+		self.label.add_css_class("title-1")
+		self.label.set_margin_bottom(150)
+		self.append(self.label)
 
 		self.disk_combo = Gtk.ComboBoxText()
 		for d in self.list_disks():
@@ -41,17 +48,25 @@ class SimpleDisksPage(Gtk.Box):
 		self.append(self.vbox1)
 		self.append(self.scrolled)
 
+		self.space = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+		self.space.set_vexpand(True)
+		self.append(self.space)
+
 		self.disk_combo.connect("changed", self.on_disk_changed)
 		self.on_disk_changed(self.disk_combo)
 
 		self.advanced_button = Gtk.Button(label="Advanced")
 		self.advanced_button.connect("clicked", self.on_next_clicked)
-		self.append(self.advanced_button)
+		self.advanced_button.set_size_request(200, 60)
+		self.buttonbox.append(self.advanced_button)
 
 		self.next_button = Gtk.Button(label="Next")
 		self.next_button.connect("clicked", self.on_next_clicked)
 		self.next_button.add_css_class("suggested-action")
-		self.append(self.next_button)
+		self.next_button.set_size_request(200, 60)
+		self.buttonbox.append(self.next_button)
+		
+		self.append(self.buttonbox)
 
 	def on_refresh_clicked(self, button):
 		disk = self.disk_combo.get_active_text()
@@ -88,9 +103,11 @@ class SimpleDisksPage(Gtk.Box):
 			self.bootloader_parition_combo.append_text(p)
 
 		self.yavix_label = Gtk.Label(label="Select partition to install yavix")
+		self.yavix_label.add_css_class("monospace")
 		self.yavix_label.set_halign(Gtk.Align.START)
 
 		self.boot_label = Gtk.Label(label="Select partition for bootloader ( ~ 2 GB )")
+		self.boot_label.add_css_class("monospace")
 		self.boot_label.set_halign(Gtk.Align.START)
 
 		self.yavix_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
